@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "comment": "规则从上到下依次判断，第一个满足全部条件的规则生效。conditions 内所有字段需同时满足；同一字段写数组表示“任意一个”。歌曲 file 对应 Audio 文件夹内的文件名，weight 为随机权重（默认 1）。",
+  "rules": [
+    {
+      "name": "游戏第一个房间",
+      "conditions": { "room": "Tut_01" },
+      "songs": [
+        { "file": "chanbingbing.wav", "weight": 1 },
+        { "file": "qiuxu.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "特罗比奥 Boss 战房间",
+      "conditions": { "room": ["Library_13", "Library_13b"] },
+      "songs": [
+        { "file": "xinghongguzuan.wav", "weight": 1 },
+        { "file": "tormentedtrobbio.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "兽蝇 Boss 战房间（野兽纹章房间）",
+      "conditions": { "room": "兽蝇" },
+      "songs": [
+        { "file": "incisivebattle.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "末代裁决者 Boss 战房间",
+      "conditions": { "room": "末代裁决者" },
+      "songs": [
+        { "file": "lastjudge.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "圣咏殿（Choral Chambers）",
+      "conditions": { "room": "圣咏殿" },
+      "songs": [
+        { "file": "choralchambers.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "蚤托帮（Fleatopia）",
+      "conditions": { "room": "蚤托帮" },
+      "songs": [
+        { "file": "fleatopia.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "纺络湾（纺洛湾，含外岛）",
+      "conditions": { "zone": ["PHARLOOM_BAY", "UNDERSEA"] },
+      "songs": [
+        { "file": "fangluowan.wav", "weight": 1 },
+        { "file": "haiyuan.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "翠庭",
+      "conditions": { "room": ["Clover_01", "Clover_20"] },
+      "songs": [
+        { "file": "lostverdania.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "翠庭（绿王子梦境/失落的翠庭）",
+      "conditions": { "room": "翠庭梦境" },
+      "songs": [
+        { "file": "lostverdania.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "腐汁泽",
+      "conditions": { "zone": "腐汁泽" },
+      "songs": [
+        { "file": "bilewater.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "钟心镇",
+      "conditions": { "zone": "钟心镇" },
+      "songs": [
+        { "file": "bellhart.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "高庭（高亭）",
+      "conditions": { "zone": "高亭" },
+      "songs": [
+        { "file": "highhalls.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "深渊",
+      "conditions": { "zone": "深渊" },
+      "songs": [
+        { "file": "hanezevecaradhina.wav", "weight": 1 }
+      ]
+    },
+    {
+      "name": "远野与甲木林（壳木林）",
+      "conditions": { "zone": ["WILDS", "SHELLWOOD_THICKET"] },
+      "songs": [
+        { "file": "fudahuang.wav", "weight": 1 }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "name": "示例：处于圣堡时",
+      "conditions": { "zone": "圣堡" },
+      "songs": [
+        { "file": "chanbingbing.wav", "weight": 1 },
+        { "file": "qiuxu.wav", "weight": 3 }
+      ]
+    },
+    {
+      "name": "示例：处于梦境（忆境）时",
+      "conditions": { "dream": true },
+      "songs": [ { "file": "haiyuan.wav", "weight": 1 } ]
+    },
+    {
+      "name": "示例：处于高庭（高亭）时",
+      "conditions": { "zone": "高庭" },
+      "songs": [ { "file": "fangluowan.wav", "weight": 1 } ]
+    },
+    {
+      "name": "示例：使用野兽纹章时",
+      "conditions": { "crest": "野兽纹章" },
+      "songs": [ { "file": "fudahuang.wav", "weight": 1 } ]
+    },
+    {
+      "name": "示例：能够和歇尔马（谢尔玛）交互时",
+      "conditions": { "npc": "歇尔马" },
+      "songs": [ { "file": "qiuxu.wav", "weight": 1 } ]
+    },
+    {
+      "name": "示例：兽蝇 Boss 房间（等价于 room: 兽蝇）",
+      "conditions": { "room": "Ant_19" },
+      "songs": [ { "file": "incisivebattle.wav", "weight": 1 } ]
+    }
+  ]
+}
